@@ -24,7 +24,7 @@ INPUT_ROOT = Path("/kaggle/input/datasets")
 STRATA_ROOT = Path("/root/.local/share/strata")
 STRATA_BIN = Path("/root/.local/bin/strata")
 CLOUDFLARED_BIN = Path("/root/.local/bin/cloudflared")
-QWEN4_MODEL_REPOSITORY = "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF"
+QWEN4_MODEL_REPOSITORY = "https://huggingface.co/Qwen/Qwen4-35B-A3B"
 QWEN4_STRATA_GUIDE = "https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md"
 
 
@@ -1060,6 +1060,6 @@ def opencode_config_snippet(public_url: str, model_id: str,
         "models": {model_id: {"name": model_id, "modelID": model_id,
                               "reasoningEffort": "none",
                               "capabilities": {"tools": True, "input": ["text"], "output": ["text"]},
-                              "limit": {"context": 32768, "output": 8192}}},
+                              "limit": {"context": 131072, "output": 8192}}},
     }
     return json.dumps({"strata": provider}, indent=2)

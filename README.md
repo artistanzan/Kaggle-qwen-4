@@ -1,11 +1,11 @@
-# Qwen4-35B-A3B Uncensored GGUF — Kaggle Notebook
+# Official Qwen4-35B-A3B Q4 — Kaggle Notebook
 
 [![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/artistanzan/Kaggle-qwen-4/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Kaggle%20GPU-20BEFF)
-![Model](https://img.shields.io/badge/model-Qwen4--35B--A3B--Uncensored-blue)
+![Model](https://img.shields.io/badge/model-Qwen4--35B--A3B-blue)
 
-**Target model:** [alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF), Q4.
+**Target model:** Official [Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), using the Strata `UD-Q4_K_M` Q4 variant.
 
 ## Repository details
 
@@ -13,10 +13,9 @@
 |---|---|
 | Repository | `artistanzan/Kaggle-qwen-4` |
 | Main notebook | `notebooks/Strata_Kaggle_Launcher.ipynb` |
-| Intended model | Qwen4-35B-A3B Uncensored |
-| Intended GGUF | `alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF` |
-| Intended quantization | Q4 (see the Hugging Face repository for its exact files) |
-| Active notebook preset | Qwen4-35B-A3B Uncensored through Strata |
+| Intended model | Official Qwen4-35B-A3B |
+| Official model repository | `Qwen/Qwen4-35B-A3B` |
+| Active notebook preset | Official Qwen4-35B-A3B through Strata |
 | Strata model family | `qwen4exp_q4_lite` |
 | Quantization | `UD-Q4_K_M` |
 | Context setting | `128k` |
@@ -44,11 +43,11 @@ The import creates a copy in your Kaggle account. It does not automatically atta
 
 ## Model and runtime status
 
-The requested Qwen4 model is:
+The notebook targets the official model:
 
-[alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF).
+[Qwen/Qwen4-35B-A3B](https://huggingface.co/Qwen/Qwen4-35B-A3B), using the Strata Q4 `UD-Q4_K_M` variant.
 
-The notebook is configured for the exact target repository [alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF) with the `qwen4exp_q4_lite` Strata family, `UD-Q4_K_M` quantization, and a `128k` context window.
+The notebook is configured with the `qwen4exp_q4_lite` Strata family, `UD-Q4_K_M` quantization, and a `128k` context window.
 
 See the [Strata Qwen4-35B guide](https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md) for its documented conversion and engine requirements. Qwen4 activation needs a compatible runtime implementation, not just a config/link edit.
 
@@ -82,7 +81,7 @@ In the **USER CONFIGURATION** cell, replace the placeholder with your Kaggle use
 KAGGLE_USERNAME = "your-kaggle-username"
 ```
 
-The active launch preset is Qwen4-35B-A3B Uncensored, Q4, with a 128K context.
+The active launch preset is official Qwen4-35B-A3B, Q4, with a 128K context.
 
 ### 3. Run cells in order
 

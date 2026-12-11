@@ -239,6 +239,10 @@ class StrataKaggleTests(unittest.TestCase):
             parsed["strata"]["models"]["qwen3.8-flash-next-gyro-gyro-s"]["reasoningEffort"],
             "none",
         )
+        self.assertEqual(
+            parsed["strata"]["models"]["qwen3.8-flash-next-gyro-gyro-s"]["limit"]["context"],
+            131072,
+        )
         self.assertNotIn("sk-strata-", value)
 
 
