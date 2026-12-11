@@ -8,6 +8,7 @@ The quickest entry point is the **Open in Kaggle** badge at the top of the [repo
 - [ ] Enable Internet and select an available NVIDIA GPU accelerator. Restart the runtime if Kaggle asks you to.
 - [ ] Add a secret named `KAGGLE_API_TOKEN` under **Add-ons → Secrets** and enable notebook access.
 - [ ] In the configuration cell, replace `your-kaggle-username` and choose a Strata-supported `MODEL_FAMILY` and `MODEL_VARIANT`.
+- [ ] The active model is [alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF) with `qwen4exp_q4_lite` / `UD-Q4_K_M` and a `128k` context.
 - [ ] Start with the default `gyro / gyro-s` example if you want to reproduce the setup documented in this repo.
 - [ ] Review the model license. Keep `I_CONFIRM_MODEL_LICENSE_AND_PRIVATE_STORAGE = False` until private caching is allowed for your selected model.
 - [ ] Run the notebook cells from top to bottom; review the Strata plan before the large download.

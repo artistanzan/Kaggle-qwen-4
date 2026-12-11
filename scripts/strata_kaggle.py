@@ -24,6 +24,8 @@ INPUT_ROOT = Path("/kaggle/input/datasets")
 STRATA_ROOT = Path("/root/.local/share/strata")
 STRATA_BIN = Path("/root/.local/bin/strata")
 CLOUDFLARED_BIN = Path("/root/.local/bin/cloudflared")
+QWEN4_MODEL_REPOSITORY = "https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF"
+QWEN4_STRATA_GUIDE = "https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md"
 
 
 def log(message: str) -> None:

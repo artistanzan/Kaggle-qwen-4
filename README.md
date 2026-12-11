@@ -1,31 +1,34 @@
-# Qwen3.6-35B-A3B on Kaggle GPU
+# Qwen4-35B-A3B Uncensored GGUF — Kaggle Notebook
 
-[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb)
+[![Open in Kaggle](https://kaggle.com/static/images/open-in-kaggle.svg)](https://kaggle.com/kernels/welcome?src=https://github.com/artistanzan/Kaggle-qwen-4/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 ![Platform](https://img.shields.io/badge/platform-Kaggle%20GPU-20BEFF)
-![Model](https://img.shields.io/badge/model-Qwen3.6--35B--A3B-blue)
+![Model](https://img.shields.io/badge/model-Qwen4--35B--A3B--Uncensored-blue)
 
-**This repository contains a Kaggle notebook for running Qwen3.6-35B-A3B with Strata, optionally saving model/runtime caches to your own private Kaggle Datasets, and exposing an authenticated OpenAI-compatible endpoint through a temporary Cloudflare Quick Tunnel.**
+**Target model:** [alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF), Q4.
 
 ## Repository details
 
 | Item | Details |
 |---|---|
-| Repository | `rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle` |
+| Repository | `artistanzan/Kaggle-qwen-4` |
 | Main notebook | `notebooks/Strata_Kaggle_Launcher.ipynb` |
-| Model | Qwen3.6-35B-A3B |
-| Strata model family | `qwen36` |
-| Quantization | `UD-Q4_K_XL` (Unsloth Dynamic 4-bit GGUF) |
-| Context setting | `64k` |
+| Intended model | Qwen4-35B-A3B Uncensored |
+| Intended GGUF | `alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF` |
+| Intended quantization | Q4 (see the Hugging Face repository for its exact files) |
+| Active notebook preset | Qwen4-35B-A3B Uncensored through Strata |
+| Strata model family | `qwen4exp_q4_lite` |
+| Quantization | `UD-Q4_K_M` |
+| Context setting | `128k` |
 | Intended accelerator | Kaggle NVIDIA GPU |
 | API access | Temporary HTTPS endpoint with API-key protection |
 | Client example | OpenCode Desktop |
 
 ## Open this repository's notebook in Kaggle
 
-[**Import this notebook into Kaggle →**](https://kaggle.com/kernels/welcome?src=https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb)
+[**Import this notebook into Kaggle →**](https://kaggle.com/kernels/welcome?src=https://github.com/artistanzan/Kaggle-qwen-4/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb)
 
-Or use the **Open in Kaggle** badge at the top of this README. It points to the notebook in **this repository**, not the original DevZoneX repository.
+Or use the **Open in Kaggle** badge at the top of this README.
 
 If the import page does not open automatically:
 
@@ -34,31 +37,20 @@ If the import page does not open automatically:
 3. Paste this exact URL:
 
 ```text
-https://github.com/rupenkashyap99-sys/Run-qwen3.6-35b-a3b-coding-kaggle/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb
+https://github.com/artistanzan/Kaggle-qwen-4/blob/main/notebooks/Strata_Kaggle_Launcher.ipynb
 ```
 
 The import creates a copy in your Kaggle account. It does not automatically attach your private Kaggle Datasets or share your Kaggle Secrets.
 
-## Model and resource notes
+## Model and runtime status
 
-The notebook is preset to:
+The requested Qwen4 model is:
 
-```python
-MODEL_FAMILY = "qwen36"
-MODEL_VARIANT = "UD-Q4_K_XL"
-CONTEXT = "64k"
-VISION = "off"
-GPU_IDS = ""
-```
+[alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF).
 
-- **Model:** Qwen3.6-35B-A3B — 35B total parameters and approximately 3B active parameters per token.
-- **Model files:** Strata's model guide lists approximately 22.9 GB for the Q4 model and about 0.9 GB for the picture-reader file. Vision is disabled in this notebook by default.
-- **Memory:** The Strata guide gives roughly 32 GB system RAM as a planning figure for this quantization. This is not a guarantee of fit. The 64K context setting adds memory pressure; actual requirements depend on GPU VRAM, available system RAM, engine settings and the runtime.
-- **Hardware support:** The Qwen3.6 Strata path supports NVIDIA and AMD GPUs. This repository targets Kaggle's available NVIDIA GPU accelerators.
+The notebook is configured for the exact target repository [alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF](https://huggingface.co/alesha-pro/Qwen4-35B-A3B-Uncensored-GGUF) with the `qwen4exp_q4_lite` Strata family, `UD-Q4_K_M` quantization, and a `128k` context window.
 
-These are upstream planning estimates, not results guaranteed for every Kaggle session. The notebook has not been validated on every GPU/account configuration. Review the generated Strata launch plan before allowing large downloads.
-
-Model reference: [Strata Qwen3.6-35B-A3B compatibility guide](https://github.com/Niko1221/Strata/blob/main/docs/MODELS.md#qwen36-35b-a3b).
+See the [Strata Qwen4-35B guide](https://github.com/Niko1221/Strata/blob/main/docs/QWEN4_35B.md) for its documented conversion and engine requirements. Qwen4 activation needs a compatible runtime implementation, not just a config/link edit.
 
 ## What the notebook does
 
@@ -90,7 +82,7 @@ In the **USER CONFIGURATION** cell, replace the placeholder with your Kaggle use
 KAGGLE_USERNAME = "your-kaggle-username"
 ```
 
-The model is preset to Qwen3.6-35B-A3B, Q4, with a 64K context. If the launch plan reports insufficient resources, reduce the context setting and review the plan again.
+The active launch preset is Qwen4-35B-A3B Uncensored, Q4, with a 128K context.
 
 ### 3. Run cells in order
 
@@ -100,7 +92,7 @@ Run the notebook from top to bottom. Read the plan output before allowing the mo
 
 The notebook can save two separate caches under your Kaggle account:
 
-- `strata-model-qwen36-ud-q4_k_xl` — model files and manifest.
+- `strata-model-qwen4exp-q4-lite-ud-q4_k_m` — model files and manifest for the Qwen4 preset.
 - `strata-runtime-cache` — Strata runtime cache and manifest.
 
 Attach your own datasets through **Add Input** when starting a later session. Keep both datasets private. Model-cache upload is gated by an explicit license/private-storage confirmation in the notebook. Check the model terms before enabling it.
