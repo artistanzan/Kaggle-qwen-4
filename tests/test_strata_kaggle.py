@@ -3,16 +3,42 @@ import hashlib
 import contextlib
 import io
 import sys
+import subprocess
 import tempfile
 import tarfile
 import unittest
 from unittest.mock import patch
 from pathlib import Path
 
-from scripts.strata_kaggle import redact, safe_extract_runtime, _sha256, opencode_config_snippet, _cached_model_path, run_streaming, restore_model_cache, _copy_verified
+from scripts.strata_kaggle import redact, safe_extract_runtime, _sha256, opencode_config_snippet, _cached_model_path, run_streaming, restore_model_cache, _copy_verified, show_api_key
 
 
 class StrataKaggleTests(unittest.TestCase):
+    def test_show_api_key_uses_explicit_strata_path_and_prints_key(self):
+        key = "sk-strata-test-key"
+        result = subprocess.CompletedProcess(
+            args=["/root/.local/bin/strata", "launch", "--show-key"],
+            returncode=0,
+            stdout=key + "\n",
+        )
+        output = io.StringIO()
+        with patch("scripts.strata_kaggle.shutil.which", return_value=None), \
+             patch("scripts.strata_kaggle.STRATA_BIN") as strata_bin, \
+             patch("scripts.strata_kaggle.subprocess.run", return_value=result) as run, \
+             contextlib.redirect_stdout(output):
+            strata_bin.is_file.return_value = True
+            strata_bin.__str__.return_value = "/root/.local/bin/strata"
+            show_api_key()
+        run.assert_called_once_with(
+            ["/root/.local/bin/strata", "launch", "--show-key"],
+            text=True,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.STDOUT,
+            timeout=60,
+            check=False,
+        )
+        self.assertIn(key, output.getvalue())
+
     def test_redacts_strata_key(self):
         text = "API key sk-strata-very-secret123\n"
         self.assertIn("sk-strata-<redacted>", redact(text))

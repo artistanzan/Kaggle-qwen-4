@@ -101,7 +101,7 @@ Attach your own datasets through **Add Input** when starting a later session. Ke
 After the notebook starts successfully:
 
 1. Copy the current HTTPS base URL printed by the notebook.
-2. Retrieve the API key privately using the Strata command shown in the notebook.
+2. Run the notebook's **Show the Strata API key** cell to display it when needed.
 3. Add the printed provider configuration to your OpenCode configuration.
 4. Keep the Kaggle session and tunnel running while using the endpoint.
 

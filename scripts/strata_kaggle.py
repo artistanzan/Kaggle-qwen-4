@@ -767,13 +767,32 @@ def install_cloudflared_if_missing() -> None:
 
 
 def _read_key() -> str:
-    result = subprocess.run(["strata", "launch", "--show-key"], text=True,
+    executable = shutil.which("strata")
+    if not executable and STRATA_BIN.is_file():
+        executable = str(STRATA_BIN)
+    if not executable:
+        raise RuntimeError("Strata executable not found. Run the setup and launch cells first.")
+    result = subprocess.run([executable, "launch", "--show-key"], text=True,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            timeout=60, check=True)
-    match = re.search(r"sk-strata-[A-Za-z0-9._~-]+", result.stdout or "")
+                            timeout=60, check=False)
+    output = result.stdout or ""
+    if result.returncode:
+        raise RuntimeError(
+            "Strata could not show the API key (exit " + str(result.returncode) + "): " +
+            redact(output)[-2000:]
+        )
+    match = re.search(r"sk-strata-[A-Za-z0-9._~-]+", output)
     if not match:
-        raise RuntimeError("Could not safely identify the Strata API key.")
+        raise RuntimeError(
+            "Strata --show-key did not return an API key. Confirm the model server has launched "
+            "successfully, then rerun this cell. Command output: " + redact(output)[-2000:]
+        )
     return match.group(0)
+
+
+def show_api_key() -> None:
+    """Print the API key only when the user explicitly runs the notebook key cell."""
+    print("Strata API key (keep private): " + _read_key(), flush=True)
 
 
 def wait_health(timeout_seconds: int = 900) -> dict[str, Any]:

@@ -2,7 +2,7 @@
 
 1. Keep Strata and Cloudflare Tunnel running in Kaggle.
 2. Copy the temporary HTTPS URL from the notebook output.
-3. In the Kaggle shell, run `strata launch --show-key` and copy the key privately.
+3. Run the notebook's **Show the Strata API key** cell and copy the displayed key privately.
 4. Save the key in a local ignored file: `~/.config/opencode/strata-key.txt`.
 5. Merge the provider object printed by the notebook into the existing `providers` map in `opencode.jsonc`. Do not replace the rest of the config.
 6. Restart OpenCode and select the `strata/<model-id>` model.
